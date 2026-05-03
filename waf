@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+
+from __future__ import print_function
+import subprocess
+import os
+import os.path as p
+import sys
+
+d = p.dirname(p.realpath(__file__))
+waf_light = p.join(d, 'modules', 'waf', 'waf-light')
+local_wafdir = p.join(d, 'modules', 'waf', 'waf3-2.0.27-7466488a210ab2b8a7c4c6785786b931')
+
+python = sys.executable
+env = os.environ.copy()
+if 'WAFDIR' not in env and p.isdir(p.join(local_wafdir, 'waflib')):
+    env['WAFDIR'] = local_wafdir
+env.setdefault('PYTHONUTF8', '1')
+
+try:
+    subprocess.check_call([python, waf_light] + sys.argv[1:], env=env)
+except subprocess.CalledProcessError as e:
+    if e.returncode != 2 or p.isfile(waf_light):
+        sys.exit(1)
+
+    print('Missing waf submodule. Trying to get it')
+
+    try:
+        subprocess.check_call(['git', 'submodule', 'update', '--init',
+                               'modules/waf'])
+    except subprocess.CalledProcessError:
+        print('Could not update submodule', file=sys.stderr)
+        sys.exit(1)
+
+    print('Submodules OK, try running again')

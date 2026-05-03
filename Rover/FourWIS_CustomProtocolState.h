@@ -1,0 +1,63 @@
+#pragma once
+
+#include "FourWIS_CustomProtocol.h"
+
+struct FourWISRuntimeState {
+    float target_vx = 0.0f;
+    float target_vy = 0.0f;
+    float target_wz = 0.0f;
+    float speed_limit = 0.0f;
+    float target_speed = 0.0f;
+    float target_steering = 0.0f;
+    float implement_depth = 0.0f;
+    float implement_rate = 0.0f;
+    float implement_position_pct = 0.0f;
+    float seed_motor_rate = 0.0f;
+    float seed_target_speed = 0.0f;
+    float auto_row_spacing_m = 0.0f;
+    float auto_working_width_m = 0.0f;
+    float auto_row_length_m = 0.0f;
+    float auto_row_progress_m = 0.0f;
+    float auto_shift_progress_m = 0.0f;
+    float auto_turn_progress_rad = 0.0f;
+    float auto_base_row_heading_rad = 0.0f;
+    float auto_row_heading_rad = 0.0f;
+    float auto_turn_start_yaw_rad = 0.0f;
+    float auto_turn_target_yaw_rad = 0.0f;
+    float auto_row_end_tolerance_m = 0.10f;
+    float marker_output_pct = 0.0f;
+    int32_t auto_row_start_lat = 0;
+    int32_t auto_row_start_lng = 0;
+    uint8_t implement_action = 0;
+    uint8_t seed_motor_count = 0;
+    uint8_t seed_sync_with_speed = 0;
+    uint8_t auto_rows_per_pass = 0;
+    uint8_t auto_headland_turn = 0;
+    uint8_t auto_state = 0;
+    uint8_t auto_resume_state = 0;
+    uint16_t auto_pass_count = 0;
+    uint16_t auto_current_pass = 0;
+    uint32_t fault_bits = 0;
+    uint32_t active_task_id = 0;
+    uint32_t last_velocity_ms = 0;
+    uint32_t control_ttl_ms = 300;
+    uint32_t last_wheel_ms = 0;
+    uint32_t wheel_ttl_ms = 300;
+    uint32_t auto_state_start_ms = 0;
+    uint32_t auto_last_update_ms = 0;
+    uint32_t implement_transition_ms = 2500;
+    uint32_t marker_until_ms = 0;
+    uint32_t last_status_text_ms = 0;
+    float wheel_speed_radps[4] {};
+    float wheel_steer_angle_rad[4] {};
+    uint8_t mode = 0;
+    uint8_t work_mode = 0;
+    uint8_t drive_mode = 0;
+    uint8_t control_source = 0;
+    bool direct_wheel_active = false;
+    bool auto_work_active = false;
+    bool auto_use_planned_heading = false;
+    bool auto_row_origin_valid = false;
+    bool auto_turn_target_valid = false;
+    bool marker_active = false;
+};
